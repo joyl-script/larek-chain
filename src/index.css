@@ -1,0 +1,112 @@
+@import "tailwindcss" source(none);
+
+/* Сканируем только реальные исходники: docs/ и скриншоты не должны
+   раздувать CSS случайными именами классов из текста. */
+@source "../index.html";
+@source "./**/*.{ts,tsx}";
+
+@theme {
+  --color-paper: #f4eee2;
+  --color-panel: #fffdf8;
+  --color-ink: #211e19;
+  --color-muted: #6f6657;
+  --color-line: #e3d8c4;
+  --color-brand: #1f5b4e;
+  --color-brand-soft: #e0ece6;
+  --color-amber: #a86c0f;
+  --color-amber-soft: #f7e8c9;
+  --color-danger: #a8432c;
+  --color-danger-soft: #f7dfd7;
+
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(circle at 8% 0%, rgb(255 255 255 / 0.85), transparent 42%),
+      radial-gradient(circle at 92% 4%, rgb(224 236 230 / 0.7), transparent 38%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    box-shadow:
+      0 1px 2px rgb(33 30 25 / 0.04),
+      0 14px 34px -30px rgb(33 30 25 / 0.35);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: #fff;
+    padding: 7px 10px;
+    font-size: 14px;
+    color: var(--color-ink);
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .field:focus {
+    border-color: var(--color-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px rgb(31 91 78 / 0.12);
+  }
+}
+
+@keyframes stroll {
+  from {
+    transform: translateX(-15%);
+  }
+  to {
+    transform: translateX(115%);
+  }
+}
+
+.strolling {
+  animation: stroll 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strolling {
+    animation: none;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cdbfa5 transparent;
+}
