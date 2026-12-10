@@ -88,3 +88,10 @@ opencode session export <session-id> > session.json
 ```
 
 Транскрипт — сокращённая версия: тексты, вызовы инструментов и короткие фрагменты результатов. Полные ответы инструментов остаются в JSON.
+
+## 9. Публикация
+
+- Репозиторий: https://github.com/joyl-script/larek-chain
+- Живая версия: https://joyl-script.github.io/larek-chain/
+
+Деплой настроен через GitHub Actions (`.github/workflows/deploy.yml`): пуш в `main` запускает тесты, сборку и публикацию на GitHub Pages. Для project-сайта Vite собирается с `base = '/larek-chain/'`, локально база остаётся `/`.
